@@ -19,7 +19,8 @@ def main():
     dest = os.path.join(OUT, "picture.png")
     shutil.copyfile(os.path.join(HERE, "picture.png"), dest)
     os.chmod(dest, 0o644)
-    print("picture.png written to " + OUT)
+    size = os.path.getsize(dest)
+    print("picture.png (%d bytes) written to %s" % (size, OUT))
 
 
 if __name__ == "__main__":
